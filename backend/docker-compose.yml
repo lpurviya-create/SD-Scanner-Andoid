@@ -1,0 +1,11 @@
+services:
+  scanner:
+    build: .
+    restart: unless-stopped
+    ports: ["8000:8000"]
+    environment:
+      SD_API_TOKEN: "CHANGE_ME_TO_A_LONG_RANDOM_TEXT"
+    volumes:
+      - scanner_data:/data
+volumes:
+  scanner_data:
